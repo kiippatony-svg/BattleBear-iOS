@@ -15,7 +15,7 @@ struct SettingsView: View {
                     selection("auto", label: "Automatic bear style").at(20,346,644,76)
                 }
                 ArtStage(image: "settings_sizes", width: 750, height: 455) {
-                    Text("IN-APP BEAR").font(.system(size: 26,weight: .bold)).background(bearInk).at(75,78,370,54)
+                    Text("IN-APP BEAR").font(.system(size: 26,weight: .bold)).frame(width: 370, height: 54).background(bearInk).at(75,78,370,54)
                     Text("ON").font(.system(size: 27,weight: .bold)).foregroundStyle(.cyan).frame(maxWidth: .infinity,maxHeight: .infinity).background(bearInk).at(594,66,132,84)
                     ForEach(0..<3,id: \.self) { index in
                         let size = ["Small","Normal","Large"][index]

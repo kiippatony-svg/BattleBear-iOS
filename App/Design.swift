@@ -8,19 +8,27 @@ struct ArtStage<Content: View>: View {
     let height: CGFloat
     @ViewBuilder var content: () -> Content
     var body: some View {
-        GeometryReader { geometry in
-            ZStack(alignment: .topLeading) {
-                Image(image).resizable().accessibilityHidden(true)
-                content()
-            }.frame(width: width, height: height)
-                .scaleEffect(geometry.size.width / width, anchor: .topLeading)
-        }.aspectRatio(width / height, contentMode: .fit)
+        Color.clear
+            .aspectRatio(width / height, contentMode: .fit)
+            .overlay {
+                GeometryReader { geometry in
+                    let scale = min(geometry.size.width / width, geometry.size.height / height)
+                    ZStack(alignment: .topLeading) {
+                        Image(image).resizable().frame(width: width, height: height).accessibilityHidden(true)
+                        content()
+                    }
+                    .frame(width: width, height: height, alignment: .topLeading)
+                    .scaleEffect(scale, anchor: .topLeading)
+                    .frame(width: geometry.size.width, height: geometry.size.height, alignment: .topLeading)
+                }
+            }
+            .clipped()
     }
 }
 
 extension View {
     func at(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat) -> some View {
-        frame(width: w, height: h).offset(x: x, y: y)
+        frame(width: w, height: h).position(x: x + w / 2, y: y + h / 2)
     }
     func bearPanel(_ accent: Color = .cyan) -> some View {
         padding(14).frame(maxWidth: .infinity, alignment: .leading)

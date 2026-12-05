@@ -71,7 +71,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Reconstruct and verify full v7 package
         run: python3 scripts/unpack_v7.py
-      - name: Select Xcode 26 or newer
+      - name: Select Xcode 26 or newer # UI layout update
         run: |
           set -euo pipefail
           python3 scripts/select_xcode.py

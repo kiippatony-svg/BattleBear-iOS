@@ -22,9 +22,10 @@ struct RootView: View {
                     homeLink("RATIO LAB", .lab, 480,1239,428,175)
                     homeLink("BEAR ARMORY", .armory, 38,1418,427,180)
                     homeLink("SETTINGS", .settings, 480,1418,428,180)
-                    Text(store.status).font(.system(size: 22)).lineLimit(1).minimumScaleFactor(0.65)
-                        .background(bearInk).at(230,1001,558,46)
-                }
+                    Text(store.status).font(.system(size: 22, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.65)
+                        .foregroundStyle(.white).frame(width: 720, height: 48)
+                        .background(bearInk).at(110, 990, 720, 48)
+                }.padding(.bottom, 12)
             }.background(bearInk).toolbar(.hidden, for: .navigationBar)
                 .navigationDestination(for: Route.self) { route in destination(route).toolbar(.visible, for: .navigationBar) }
         }.tint(.cyan)
@@ -93,7 +94,10 @@ struct CaptureView: View {
                 Text("LIVE REPORT READING • DEVICE TEST REQUIRED").font(.headline)
                 Text("Start the screen broadcast, open WOS and scroll a report from the top. Stop from the iPhone's recording indicator. Return here to review the saved result.")
                 if store.sharedAvailable {
-                    BroadcastPicker().frame(width: 64, height: 64).frame(maxWidth: .infinity)
+                    BroadcastPicker().frame(width: 64, height: 64)
+                        .background(Color.black.opacity(0.85), in: RoundedRectangle(cornerRadius: 12))
+                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.cyan, lineWidth: 1))
+                        .frame(maxWidth: .infinity)
                 } else { Text("Live capture needs the signed app and its shared storage configuration. Screenshot import is available.").foregroundStyle(.orange) }
                 Button("Enable result notifications") { Task { await store.requestNotifications() } }
                 Text("The floating Android bear is not included over other apps. Results appear here and, when permitted, as iOS notifications.").font(.caption).foregroundStyle(.secondary)
