@@ -58,14 +58,21 @@ jobs:
           (temp/'AutoExportOptions.plist').write_bytes(plistlib.dumps({'method':'app-store-connect','destination':'export','teamID':team,'signingStyle':'automatic','manageAppVersionAndBuildNumber':False,'uploadSymbols':True}))
           print('Temporary credentials prepared; no private values printed.')
           PY
-      - name: Archive with automatic provisioning
+      - name: Archive for App Store distribution (no device)
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: |
           set -euo pipefail
           mkdir -p build
-          xcodebuild archive -project BattleBear.xcodeproj -scheme BattleBear -configuration Release -destination 'generic/platform=iOS' -archivePath build/BattleBear.xcarchive -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/battlebear-asc.p8" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" CODE_SIGN_STYLE=Automatic
+          # Try distribution signing directly; never require a registered test device.
+          if xcodebuild archive -project BattleBear.xcodeproj -scheme BattleBear -configuration Release -destination 'generic/platform=iOS' -archivePath build/BattleBear.xcarchive -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/battlebear-asc.p8" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" CODE_SIGN_STYLE=Automatic CODE_SIGN_IDENTITY="Apple Distribution"; then
+            echo "Distribution archive completed."
+          else
+            echo "Direct distribution archive unavailable; preparing an unsigned archive for Xcode distribution export."
+            rm -rf build/BattleBear.xcarchive
+            xcodebuild archive -project BattleBear.xcodeproj -scheme BattleBear -configuration Release -destination 'generic/platform=iOS' -archivePath build/BattleBear.xcarchive CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+          fi
       - name: Export App Store signed IPA
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
