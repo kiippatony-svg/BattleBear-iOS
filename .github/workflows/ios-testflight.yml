@@ -53,6 +53,14 @@ jobs:
           print('Missing signing input names: '+(', '.join(missing_signing) or 'none'))
           print('Missing upload input names: '+(', '.join(missing_upload) or 'none'))
           PY
+      - uses: actions/checkout@v4
+      - name: Verify App Store Connect API (read only)
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          BUNDLE_ID_PREFIX: ${{ vars.BUNDLE_ID_PREFIX }}
+        run: python3 scripts/check_asc_api.py
   signed-build:
     needs: release-readiness
     if: ${{ needs.release-readiness.outputs.signing_ready == 'true' && (github.event_name != 'workflow_dispatch' || !inputs.upload || needs.release-readiness.outputs.upload_ready == 'true') }}
