@@ -1,0 +1,124 @@
+name: iOS signed build and optional TestFlight upload
+on:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: Upload the successfully tested build to App Store Connect
+        type: boolean
+        default: false
+  push:
+    branches: [ios-workflow-recovery]
+    paths:
+      - '.github/workflows/ios-testflight.yml'
+permissions:
+  contents: read
+jobs:
+  release-readiness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: ios-release
+    outputs:
+      signing_ready: ${{ steps.check.outputs.signing_ready }}
+      upload_ready: ${{ steps.check.outputs.upload_ready }}
+    steps:
+      - name: Check configuration (never print values)
+        id: check
+        env:
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID || 'CDAL8F35GR' }}
+          BUNDLE_ID_PREFIX: ${{ vars.BUNDLE_ID_PREFIX || 'com.battlebear.ios' }}
+          APP_GROUP_ID: ${{ vars.APP_GROUP_ID || 'group.com.battlebear.ios.shared' }}
+          IOS_SIGNING_BUNDLE: ${{ secrets.IOS_SIGNING_BUNDLE }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os
+          signing = ['APPLE_TEAM_ID', 'BUNDLE_ID_PREFIX', 'APP_GROUP_ID',
+                     'IOS_SIGNING_BUNDLE']
+          upload = ['ASC_KEY_ID', 'ASC_ISSUER_ID', 'ASC_PRIVATE_KEY']
+          missing_signing = [k for k in signing if not os.environ.get(k)]
+          missing_upload = [k for k in upload if not os.environ.get(k)]
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              print('signing_ready='+str(not missing_signing).lower(), file=f)
+              print('upload_ready='+str(not missing_signing and not missing_upload).lower(), file=f)
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              for title, missing in [('Signing', missing_signing), ('TestFlight upload', missing_upload)]:
+                  print(f'### {title}', file=f)
+                  print('Missing: '+', '.join(missing) if missing else 'All required inputs present; validity checked during build.', file=f)
+          print('Missing signing input names: '+(', '.join(missing_signing) or 'none'))
+          print('Missing upload input names: '+(', '.join(missing_upload) or 'none'))
+          PY
+      - uses: actions/checkout@v4
+      - name: Verify App Store Connect API credentials (read only)
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          BUNDLE_ID_PREFIX: ${{ vars.BUNDLE_ID_PREFIX || 'com.battlebear.ios' }}
+        run: python3 scripts/check_asc_api.py
+  signed-build:
+    needs: release-readiness
+    if: ${{ needs.release-readiness.outputs.signing_ready == 'true' && (github.event_name != 'workflow_dispatch' || !inputs.upload || needs.release-readiness.outputs.upload_ready == 'true') }}
+    runs-on: macos-15
+    timeout-minutes: 45
+    environment: ios-release
+    env:
+      APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID || 'CDAL8F35GR' }}
+      BUNDLE_ID_PREFIX: ${{ vars.BUNDLE_ID_PREFIX || 'com.battlebear.ios' }}
+      APP_GROUP_ID: ${{ vars.APP_GROUP_ID || 'group.com.battlebear.ios.shared' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstruct and verify full v7 package
+        run: python3 scripts/unpack_v7.py
+      - name: Select Xcode 26 or newer # UI layout update
+        run: |
+          set -euo pipefail
+          python3 scripts/select_xcode.py
+          sudo xcode-select -s "$(cat /tmp/battlebear-xcode-path)"
+          xcodebuild -version
+      - name: Test before signing
+        run: |
+          swift test --package-path CoreV6 --jobs 4
+          swift test --jobs 4
+          mkdir -p build
+          node --test web-tests/*.test.cjs
+          python3 scripts/select_simulator.py
+          xcodebuild test -project BattleBear.xcodeproj -scheme BattleBear -destination "platform=iOS Simulator,id=$(cat /tmp/battlebear-simulator-id)" -resultBundlePath build/TestResults.xcresult CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES
+      - name: Prepare app and extension signing
+        env:
+          IOS_SIGNING_BUNDLE: ${{ secrets.IOS_SIGNING_BUNDLE }}
+        run: python3 scripts/prepare_signing_bundle.py
+      - name: Archive and export IPA
+        run: |
+          set -euo pipefail
+          python3 scripts/generate_project.py
+          xcodebuild archive -project BattleBear.xcodeproj -scheme BattleBear -configuration Release -destination 'generic/platform=iOS' -archivePath build/BattleBear.xcarchive CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER"
+          xcodebuild -exportArchive -archivePath build/BattleBear.xcarchive -exportPath build/export -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist"
+      - name: Verify signed IPA and ReplayKit extension
+        run: python3 scripts/verify_signed_ipa.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BattleBear-iOS-signed
+          path: build/export/*.ipa
+          if-no-files-found: error
+      - name: Upload to TestFlight when explicitly selected
+        if: ${{ needs.release-readiness.outputs.upload_ready == 'true' && ((github.event_name == 'workflow_dispatch' && inputs.upload) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[testflight]'))) }}
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          python3 scripts/upload_testflight.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-test-results
+          path: build/TestResults.xcresult
+      - name: Remove signing material
+        if: always()
+        run: |
+          security delete-keychain "$RUNNER_TEMP/battlebear-signing.keychain-db" || true
+          rm -f "$RUNNER_TEMP/distribution.p12" "$RUNNER_TEMP/APP.mobileprovision" "$RUNNER_TEMP/BROADCAST.mobileprovision"
+          python3 scripts/cleanup_signing.py

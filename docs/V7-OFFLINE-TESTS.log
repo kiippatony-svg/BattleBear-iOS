@@ -1,0 +1,21 @@
+✔ 200 unique questions with exactly three valid choices (1.894544ms)
+✔ complete run survives reload after every answer; no repeats and terminal victory (608.319427ms)
+✔ wrong answer remains terminal after reload and cannot be replayed (3.731239ms)
+✔ save preserves unanswered question and option order (9.515721ms)
+✔ double taps and stale callbacks cannot score another question (9.452275ms)
+✔ snapshot survives a future bank replacement (4.233609ms)
+✔ write failure leaves state unchanged (9.212132ms)
+✔ corrupt save is not silently replaced (0.199171ms)
+✔ independent runs shuffle; active game cannot be overwritten (7.214562ms)
+✔ exact catalogue and one-time test grant (1.459736ms)
+✔ owned items persist and slots are exclusive (0.536611ms)
+✔ failed write rolls back purchase and reward (0.274555ms)
+✔ reward persists and corrupt save is preserved (0.511463ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 799.64473

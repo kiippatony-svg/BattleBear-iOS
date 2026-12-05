@@ -1,0 +1,124 @@
+[0/1] Planning build
+Building for debugging...
+[0/12] Write sources
+[1/12] Write swift-version-760B9FC606924A99.txt
+[3/15] Emitting module BattleBearCore
+[4/15] Compiling BattleBearCore BearKnowledge.swift
+[5/15] Compiling BattleBearCore BearLearningAI.swift
+[6/17] Compiling BattleBearCore BearCore.swift
+[7/17] Compiling BattleBearCore BearShadow.swift
+[8/18] Wrapping AST for BattleBearCore for debugging
+[10/24] Compiling BattleBearCoreTests DualTests.swift
+[11/24] Compiling BattleBearCoreTests LearningTests.swift
+[12/24] Compiling BattleBearCoreTests RemovalTests.swift
+[13/24] Compiling BattleBearCoreTests BearIntelligenceTests.swift
+[14/24] Compiling BattleBearCoreTests CalculatorTests.swift
+[15/24] Emitting module BattleBearCoreTests
+[16/25] Compiling BattleBearCoreTests SensitivityTests.swift
+[17/26] /workspace/scratch/90653b02985a/v6/.build/x86_64-unknown-linux-gnu/debug/BattleBearCorePackageDiscoveredTests.derived/all-discovered-tests.swift
+[18/26] Write sources
+[19/26] Wrapping AST for BattleBearCoreTests for debugging
+[21/29] Emitting module BattleBearCorePackageDiscoveredTests
+[22/29] Compiling BattleBearCorePackageDiscoveredTests all-discovered-tests.swift
+[23/29] Compiling BattleBearCorePackageDiscoveredTests BattleBearCoreTests.swift
+[24/30] /workspace/scratch/90653b02985a/v6/.build/x86_64-unknown-linux-gnu/debug/BattleBearCorePackageTests.derived/runner.swift
+[25/30] Write sources
+[26/30] Wrapping AST for BattleBearCorePackageDiscoveredTests for debugging
+[28/32] Compiling BattleBearCorePackageTests runner.swift
+[29/32] Emitting module BattleBearCorePackageTests
+[30/33] Wrapping AST for BattleBearCorePackageTests for debugging
+[31/33] Write Objects.LinkFileList
+[32/33] Linking BattleBearCorePackageTests.xctest
+Build complete! (4.19s)
+Test Suite 'All tests' started at 2026-12-05 20:30:40.509
+Test Suite 'debug.xctest' started at 2026-12-05 20:30:40.511
+Test Suite 'BearIntelligenceTests' started at 2026-12-05 20:30:40.511
+Test Case 'BearIntelligenceTests.testAcademyShadow' started at 2026-12-05 20:30:40.511
+Test Case 'BearIntelligenceTests.testAcademyShadow' passed (0.016 seconds)
+Test Case 'BearIntelligenceTests.testArchiveAndTemporalSeparation' started at 2026-12-05 20:30:40.527
+Test Case 'BearIntelligenceTests.testArchiveAndTemporalSeparation' passed (1.051 seconds)
+Test Case 'BearIntelligenceTests.testGateExactTotalsAndMissing' started at 2026-12-05 20:30:41.578
+Test Case 'BearIntelligenceTests.testGateExactTotalsAndMissing' passed (0.001 seconds)
+Test Case 'BearIntelligenceTests.testImportAndFeatures' started at 2026-12-05 20:30:41.579
+Test Case 'BearIntelligenceTests.testImportAndFeatures' passed (0.009 seconds)
+Test Case 'BearIntelligenceTests.testKnowledge' started at 2026-12-05 20:30:41.588
+Test Case 'BearIntelligenceTests.testKnowledge' passed (0.0 seconds)
+Test Case 'BearIntelligenceTests.testLowStatIndependentEvidence' started at 2026-12-05 20:30:41.589
+Test Case 'BearIntelligenceTests.testLowStatIndependentEvidence' passed (0.001 seconds)
+Test Case 'BearIntelligenceTests.testMinimumMass' started at 2026-12-05 20:30:41.589
+Test Case 'BearIntelligenceTests.testMinimumMass' passed (0.0 seconds)
+Test Case 'BearIntelligenceTests.testOpponentProfileAndSession' started at 2026-12-05 20:30:41.589
+Test Case 'BearIntelligenceTests.testOpponentProfileAndSession' passed (0.001 seconds)
+Test Case 'BearIntelligenceTests.testRankingShadowFallback' started at 2026-12-05 20:30:41.590
+Test Case 'BearIntelligenceTests.testRankingShadowFallback' passed (0.989 seconds)
+Test Case 'BearIntelligenceTests.testResidualEvidenceAndDeduplication' started at 2026-12-05 20:30:42.579
+Test Case 'BearIntelligenceTests.testResidualEvidenceAndDeduplication' passed (0.102 seconds)
+Test Suite 'BearIntelligenceTests' passed at 2026-12-05 20:30:42.681
+	 Executed 10 tests, with 0 failures (0 unexpected) in 2.169 (2.169) seconds
+Test Suite 'CalculatorTests' started at 2026-12-05 20:30:42.681
+Test Case 'CalculatorTests.testCandidates' started at 2026-12-05 20:30:42.681
+Test Case 'CalculatorTests.testCandidates' passed (0.0 seconds)
+Test Case 'CalculatorTests.testCounter' started at 2026-12-05 20:30:42.681
+Test Case 'CalculatorTests.testCounter' passed (0.0 seconds)
+Test Case 'CalculatorTests.testHistory' started at 2026-12-05 20:30:42.682
+Test Case 'CalculatorTests.testHistory' passed (0.001 seconds)
+Test Case 'CalculatorTests.testPenalty' started at 2026-12-05 20:30:42.683
+Test Case 'CalculatorTests.testPenalty' passed (0.0 seconds)
+Test Suite 'CalculatorTests' passed at 2026-12-05 20:30:42.683
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'DualTests' started at 2026-12-05 20:30:42.683
+Test Case 'DualTests.testInvalid' started at 2026-12-05 20:30:42.683
+Test Case 'DualTests.testInvalid' passed (0.0 seconds)
+Test Case 'DualTests.testObjectives' started at 2026-12-05 20:30:42.683
+Test Case 'DualTests.testObjectives' passed (0.0 seconds)
+Test Case 'DualTests.testScore' started at 2026-12-05 20:30:42.683
+Test Case 'DualTests.testScore' passed (0.003 seconds)
+Test Case 'DualTests.testSymmetry' started at 2026-12-05 20:30:42.686
+Test Case 'DualTests.testSymmetry' passed (0.015 seconds)
+Test Suite 'DualTests' passed at 2026-12-05 20:30:42.702
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.019 (0.019) seconds
+Test Suite 'LearningTests' started at 2026-12-05 20:30:42.702
+Test Case 'LearningTests.testConfidence' started at 2026-12-05 20:30:42.702
+Test Case 'LearningTests.testConfidence' passed (0.0 seconds)
+Test Case 'LearningTests.testGroups' started at 2026-12-05 20:30:42.702
+Test Case 'LearningTests.testGroups' passed (0.0 seconds)
+Test Case 'LearningTests.testObjective' started at 2026-12-05 20:30:42.702
+Test Case 'LearningTests.testObjective' passed (0.0 seconds)
+Test Case 'LearningTests.testSimilarity' started at 2026-12-05 20:30:42.703
+Test Case 'LearningTests.testSimilarity' passed (0.0 seconds)
+Test Case 'LearningTests.testUnavailable' started at 2026-12-05 20:30:42.703
+Test Case 'LearningTests.testUnavailable' passed (0.001 seconds)
+Test Suite 'LearningTests' passed at 2026-12-05 20:30:42.704
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'RemovalTests' started at 2026-12-05 20:30:42.704
+Test Case 'RemovalTests.testDuplicates' started at 2026-12-05 20:30:42.704
+Test Case 'RemovalTests.testDuplicates' passed (0.0 seconds)
+Test Case 'RemovalTests.testOverride' started at 2026-12-05 20:30:42.704
+Test Case 'RemovalTests.testOverride' passed (0.001 seconds)
+Test Case 'RemovalTests.testStore' started at 2026-12-05 20:30:42.705
+Test Case 'RemovalTests.testStore' passed (0.001 seconds)
+Test Suite 'RemovalTests' passed at 2026-12-05 20:30:42.706
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'SensitivityTests' started at 2026-12-05 20:30:42.706
+Test Case 'SensitivityTests.testInvalid' started at 2026-12-05 20:30:42.706
+Test Case 'SensitivityTests.testInvalid' passed (0.0 seconds)
+Test Case 'SensitivityTests.testProbes' started at 2026-12-05 20:30:42.707
+Test Case 'SensitivityTests.testProbes' passed (1.148 seconds)
+Test Suite 'SensitivityTests' passed at 2026-12-05 20:30:43.855
+	 Executed 2 tests, with 0 failures (0 unexpected) in 1.148 (1.148) seconds
+Test Suite 'debug.xctest' passed at 2026-12-05 20:30:43.855
+	 Executed 28 tests, with 0 failures (0 unexpected) in 3.343 (3.343) seconds
+Test Suite 'All tests' passed at 2026-12-05 20:30:43.855
+	 Executed 28 tests, with 0 failures (0 unexpected) in 3.343 (3.343) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.2.1 (c9d57c83568b06d)
+↳ Target Platform: x86_64-unknown-linux-gnu
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+
+Verification:
+- Swift 6.2.1, Linux x86_64. All 28 XCTest tests passed (18 prior + 10 new).
+- All original v5 Swift files, including the manifest and unit tests, compared byte-for-byte.
+- Nine new Swift files passed syntax parsing before compiler verification.
+- GitHub recovery branch fetched; CI source prepared locally, but remote push was
+  blocked by authorization review. No GitHub Actions run or iPhone build confirmed.
+- Not a complete Kotlin/Swift numerical differential test.

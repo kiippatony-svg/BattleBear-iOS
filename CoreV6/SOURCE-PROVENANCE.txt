@@ -1,0 +1,3 @@
+bdaad82ff768d298f2393e4bcc3d190f70b8244ed41618a99928d3f178f282ab  BattleBear-iOS-core-v5.zip
+94611235249e1906325548e7c8ef3d144a876d5c908d165614391d564510cfa4  WOS-Live-Analyzer-v0.9.21.156-Native-Intelligence(1).zip
+The v5 source and test Swift files are unchanged.
