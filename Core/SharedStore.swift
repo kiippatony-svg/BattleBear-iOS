@@ -14,7 +14,7 @@ struct CaptureSettings: Codable {
 struct CaptureStatus: Codable { var message: String; var updated = Date(); var isActive: Bool? }
 
 final class SharedStore {
-    static var appGroup: String { Bundle.main.object(forInfoDictionaryKey: "BattleBearAppGroup") as? String ?? "group.com.battlebear.ios" }
+    static var appGroup: String { Bundle.main.object(forInfoDictionaryKey: "BattleBearAppGroup") as? String ?? "group.com.battlebear.ios.shared" }
     let directory: URL
     let shared: Bool
     init(requireGroup: Bool = false, directory: URL? = nil) throws {
