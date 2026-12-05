@@ -1,0 +1,95 @@
+[0/1] Planning build
+Building for debugging...
+[0/4] Write sources
+[2/4] Write swift-version-760B9FC606924A99.txt
+[4/6] Emitting module BattleBear
+[5/6] Compiling BattleBear NativeAnalysis.swift
+[6/7] Compiling BattleBear ReportScanner.swift
+[8/10] Emitting module BattleBearTests
+[9/10] Compiling BattleBearTests NativeIntegrationTests.swift
+[10/18] /workspace/scratch/90653b02985a/v7/.build/x86_64-unknown-linux-gnu/debug/BattleBearIntegrationPackageDiscoveredTests.derived/all-discovered-tests.swift
+[11/19] Write sources
+[12/19] Wrapping AST for BattleBearTests for debugging
+[13/19] Wrapping AST for BattleBear for debugging
+[15/22] Compiling BattleBearIntegrationPackageDiscoveredTests all-discovered-tests.swift
+[16/22] Emitting module BattleBearIntegrationPackageDiscoveredTests
+[17/22] Compiling BattleBearIntegrationPackageDiscoveredTests BattleBearTests.swift
+[18/23] /workspace/scratch/90653b02985a/v7/.build/x86_64-unknown-linux-gnu/debug/BattleBearIntegrationPackageTests.derived/runner.swift
+[19/24] Write sources
+[20/24] Wrapping AST for BattleBearIntegrationPackageDiscoveredTests for debugging
+[22/26] Emitting module BattleBearIntegrationPackageTests
+[23/26] Compiling BattleBearIntegrationPackageTests runner.swift
+[24/26] Write Objects.LinkFileList
+[25/26] Linking BattleBearIntegrationPackageTests.xctest
+Build complete! (2.84s)
+Test Suite 'All tests' started at 2026-12-05 20:36:54.823
+Test Suite 'debug.xctest' started at 2026-12-05 20:36:54.824
+Test Suite 'BattleBearTests' started at 2026-12-05 20:36:54.824
+Test Case 'BattleBearTests.testAtomicPersistenceDeduplicatesAndKeepsValidatedRecord' started at 2026-12-05 20:36:54.824
+Test Case 'BattleBearTests.testAtomicPersistenceDeduplicatesAndKeepsValidatedRecord' passed (0.003 seconds)
+Test Case 'BattleBearTests.testCandidateSpaceAndAndroidGoldenRanking' started at 2026-12-05 20:36:54.827
+Test Case 'BattleBearTests.testCandidateSpaceAndAndroidGoldenRanking' passed (0.003 seconds)
+Test Case 'BattleBearTests.testComparisonValidityAndNormalization' started at 2026-12-05 20:36:54.830
+Test Case 'BattleBearTests.testComparisonValidityAndNormalization' passed (0.001 seconds)
+Test Case 'BattleBearTests.testEvidenceAndLossOnlyFallback' started at 2026-12-05 20:36:54.830
+Test Case 'BattleBearTests.testEvidenceAndLossOnlyFallback' passed (0.002 seconds)
+Test Case 'BattleBearTests.testForceGapAttackOnly' started at 2026-12-05 20:36:54.833
+Test Case 'BattleBearTests.testForceGapAttackOnly' passed (0.003 seconds)
+Test Case 'BattleBearTests.testScannerIgnoresLowerPageAndResetsOnNewTimestamp' started at 2026-12-05 20:36:54.835
+Test Case 'BattleBearTests.testScannerIgnoresLowerPageAndResetsOnNewTimestamp' passed (0.003 seconds)
+Test Case 'BattleBearTests.testSpatialOverviewDoesNotSwapSides' started at 2026-12-05 20:36:54.838
+Test Case 'BattleBearTests.testSpatialOverviewDoesNotSwapSides' passed (0.001 seconds)
+Test Case 'BattleBearTests.testUnknownAndIncompleteCannotRecommend' started at 2026-12-05 20:36:54.839
+Test Case 'BattleBearTests.testUnknownAndIncompleteCannotRecommend' passed (0.0 seconds)
+Test Suite 'BattleBearTests' passed at 2026-12-05 20:36:54.840
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.015 (0.015) seconds
+Test Suite 'NativeIntegrationTests' started at 2026-12-05 20:36:54.840
+Test Case 'NativeIntegrationTests.testArchiveAndShadowDiagnostics' started at 2026-12-05 20:36:54.840
+Test Case 'NativeIntegrationTests.testArchiveAndShadowDiagnostics' passed (0.581 seconds)
+Test Case 'NativeIntegrationTests.testChronologyAndRouteMapping' started at 2026-12-05 20:36:55.421
+Test Case 'NativeIntegrationTests.testChronologyAndRouteMapping' passed (0.001 seconds)
+Test Case 'NativeIntegrationTests.testMissingAndSuspiciousOCRCannotRecommend' started at 2026-12-05 20:36:55.422
+Test Case 'NativeIntegrationTests.testMissingAndSuspiciousOCRCannotRecommend' passed (0.001 seconds)
+Test Case 'NativeIntegrationTests.testNoHeroRequirementAndExactMapping' started at 2026-12-05 20:36:55.423
+Test Case 'NativeIntegrationTests.testNoHeroRequirementAndExactMapping' passed (0.001 seconds)
+Test Case 'NativeIntegrationTests.testProductionUsesUnmodifiedCore' started at 2026-12-05 20:36:55.423
+Test Case 'NativeIntegrationTests.testProductionUsesUnmodifiedCore' passed (2.955 seconds)
+Test Case 'NativeIntegrationTests.testRatioLabUsesV156Arithmetic' started at 2026-12-05 20:36:58.378
+Test Case 'NativeIntegrationTests.testRatioLabUsesV156Arithmetic' passed (0.001 seconds)
+Test Case 'NativeIntegrationTests.testReopenAnomalyClearsOnlyDraftAndRequestsNewOCR' started at 2026-12-05 20:36:58.379
+Test Case 'NativeIntegrationTests.testReopenAnomalyClearsOnlyDraftAndRequestsNewOCR' passed (0.001 seconds)
+Test Suite 'NativeIntegrationTests' passed at 2026-12-05 20:36:58.380
+	 Executed 7 tests, with 0 failures (0 unexpected) in 3.54 (3.54) seconds
+Test Suite 'RecoveryTests' started at 2026-12-05 20:36:58.380
+Test Case 'RecoveryTests.testHeaderOffscreenAndSparseSecondObservation' started at 2026-12-05 20:36:58.380
+Test Case 'RecoveryTests.testHeaderOffscreenAndSparseSecondObservation' passed (0.001 seconds)
+Test Case 'RecoveryTests.testMissingCasualtyRowDoesNotBecomeZero' started at 2026-12-05 20:36:58.381
+Test Case 'RecoveryTests.testMissingCasualtyRowDoesNotBecomeZero' passed (0.001 seconds)
+Test Case 'RecoveryTests.testNonfiniteAndNegativeStatsAreIncomplete' started at 2026-12-05 20:36:58.382
+Test Case 'RecoveryTests.testNonfiniteAndNegativeStatsAreIncomplete' passed (0.0 seconds)
+Test Case 'RecoveryTests.testOverviewRequiresExactChecksum' started at 2026-12-05 20:36:58.382
+Test Case 'RecoveryTests.testOverviewRequiresExactChecksum' passed (0.0 seconds)
+Test Case 'RecoveryTests.testPartialSaveClearsObsoleteGroupsWithoutChangingRoute' started at 2026-12-05 20:36:58.382
+Test Case 'RecoveryTests.testPartialSaveClearsObsoleteGroupsWithoutChangingRoute' passed (0.001 seconds)
+Test Case 'RecoveryTests.testPinnedResultDurationAndNewReport' started at 2026-12-05 20:36:58.383
+Test Case 'RecoveryTests.testPinnedResultDurationAndNewReport' passed (0.0 seconds)
+Test Case 'RecoveryTests.testRepeatedTotalCorrectionAndContradictoryHistory' started at 2026-12-05 20:36:58.383
+Test Case 'RecoveryTests.testRepeatedTotalCorrectionAndContradictoryHistory' passed (0.001 seconds)
+Test Case 'RecoveryTests.testSparseCountsRequireIndependentEvidenceAndChecksum' started at 2026-12-05 20:36:58.384
+Test Case 'RecoveryTests.testSparseCountsRequireIndependentEvidenceAndChecksum' passed (0.0 seconds)
+Test Case 'RecoveryTests.testStopRejectsLateCompletion' started at 2026-12-05 20:36:58.384
+Test Case 'RecoveryTests.testStopRejectsLateCompletion' passed (0.0 seconds)
+Test Case 'RecoveryTests.testStrictNumericTokens' started at 2026-12-05 20:36:58.384
+Test Case 'RecoveryTests.testStrictNumericTokens' passed (0.0 seconds)
+Test Case 'RecoveryTests.testTimeoutRetiresOnlyItsOwnRequestAndBoundsRetry' started at 2026-12-05 20:36:58.385
+Test Case 'RecoveryTests.testTimeoutRetiresOnlyItsOwnRequestAndBoundsRetry' passed (0.0 seconds)
+Test Suite 'RecoveryTests' passed at 2026-12-05 20:36:58.385
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'debug.xctest' passed at 2026-12-05 20:36:58.385
+	 Executed 26 tests, with 0 failures (0 unexpected) in 3.56 (3.56) seconds
+Test Suite 'All tests' passed at 2026-12-05 20:36:58.385
+	 Executed 26 tests, with 0 failures (0 unexpected) in 3.56 (3.56) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.2.1 (c9d57c83568b06d)
+↳ Target Platform: x86_64-unknown-linux-gnu
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

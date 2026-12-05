@@ -1,0 +1,19 @@
+{
+  "status": "STATIC_CHECKS_PASSED",
+  "checks": [
+    "Swift grammar parsed: 41 files. No type checking performed.",
+    "Xcode project parses; all targets link local CoreV6; app, extension and tests have isolated source membership.",
+    "Property lists, scheme XML and matching App Group entitlements validated.",
+    "Asset references, legacy 66-hero lab, new 61-hero library, 17 generations validated; five empty source skill icons intentionally omitted.",
+    "26 app-core XCTest cases included; see v7 test logs for execution results.",
+    "188-candidate Android arithmetic fixture agrees with XCTest golden values; See separate XCTest execution logs."
+  ],
+  "not_run": [
+    "SwiftUI/ReplayKit/Apple Vision type checking",
+    "Xcode app/extension build",
+    "iOS XCTest execution",
+    "iPhone OCR tests",
+    "iPhone UI rendering",
+    "TestFlight distribution"
+  ]
+}

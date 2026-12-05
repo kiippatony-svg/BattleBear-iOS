@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, ios-workflow-recovery]
 permissions:
   contents: read
 jobs:
@@ -12,6 +12,8 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+      - name: Reconstruct and verify full v7 package
+        run: python3 scripts/unpack_v7.py
       - name: Select Xcode and iPhone simulator
         run: |
           set -euo pipefail
@@ -19,10 +21,15 @@ jobs:
           sudo xcode-select -s "$(cat /tmp/battlebear-xcode-path)"
           xcodebuild -version
           python3 scripts/select_simulator.py
+      - name: Core v6 regression tests
+        run: swift test --package-path CoreV6 --jobs 4
+      - name: Native bridge regression tests
+        run: swift test --jobs 4
       - name: Offline game regression tests
         run: node --test web-tests/*.test.cjs
       - name: Build app and extension, run XCTest regressions
         run: |
+          mkdir -p build
           xcodebuild test -project BattleBear.xcodeproj -scheme BattleBear -destination "platform=iOS Simulator,id=$(cat /tmp/battlebear-simulator-id)" -derivedDataPath DerivedData -resultBundlePath build/TestResults.xcresult CODE_SIGNING_ALLOWED=NO
       - uses: actions/upload-artifact@v4
         if: always()

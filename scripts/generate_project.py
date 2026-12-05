@@ -20,7 +20,7 @@ config_file = obj('config-file',isa='PBXFileReference',lastKnownFileType='text.x
 file_refs = []
 def file(path, kind):
     identity = obj('file:'+path,isa='PBXFileReference',lastKnownFileType=kind,path=path,sourceTree='<group>'); file_refs.append(identity); return identity
-sources = {str(p.relative_to(ROOT)):file(str(p.relative_to(ROOT)),'sourcecode.swift') for p in sorted(ROOT.rglob('*.swift'))}
+sources = {str(p.relative_to(ROOT)):file(str(p.relative_to(ROOT)),'sourcecode.swift') for folder in ['Core','Capture','App','Broadcast','Tests'] for p in sorted((ROOT/folder).rglob('*.swift'))}
 resources = {p:file(p,k) for p,k in [('Resources/Assets.xcassets','folder.assetcatalog'),('Resources/heroes.json','text.json'),('Resources/hero-library.json','text.json'),('Resources/Offline','folder'),('Resources/bear_phrase_library.json','text.json'),('Resources/frost_pulse.m4a','audio.m4a'),('Resources/PrivacyInfo.xcprivacy','text.xml')]}
 products = {}
 for name, ext, kind in [('BattleBear','app','wrapper.application'),('BattleBearBroadcast','appex','wrapper.app-extension'),('BattleBearTests','xctest','wrapper.cfbundle')]:
@@ -38,6 +38,7 @@ def configurations(name, settings):
 
 project_config=configurations('project',{'IPHONEOS_DEPLOYMENT_TARGET':'17.0','SDKROOT':'iphoneos','SWIFT_VERSION':'5.0','CLANG_ENABLE_MODULES':'YES','CLANG_ENABLE_OBJC_ARC':'YES','ENABLE_TESTABILITY':'YES','GCC_C_LANGUAGE_STANDARD':'gnu17','SWIFT_EMIT_LOC_STRINGS':'YES'})
 target_ids={name:uid('target:'+name) for name in products}
+package_ref=obj('core-package',isa='XCLocalSwiftPackageReference',relativePath='CoreV6')
 def dependency(parent,child):
     proxy=obj('proxy:'+parent+child,isa='PBXContainerItemProxy',containerPortal=uid('project'),proxyType='1',remoteGlobalIDString=target_ids[child],remoteInfo=child)
     return obj('dependency:'+parent+child,isa='PBXTargetDependency',target=target_ids[child],targetProxy=proxy)
@@ -46,11 +47,13 @@ for name in products:
     paths=[p for p in sources if p.startswith('Tests/')] if is_test else [p for p in sources if p.startswith(('Core/','Capture/', 'Broadcast/' if is_ext else 'App/'))]
     builds=[obj('build:'+name+p,isa='PBXBuildFile',fileRef=sources[p]) for p in paths]
     src=obj('sources:'+name,isa='PBXSourcesBuildPhase',buildActionMask='2147483647',files=builds,runOnlyForDeploymentPostprocessing='0')
-    framework=obj('frameworks:'+name,isa='PBXFrameworksBuildPhase',buildActionMask='2147483647',files=[],runOnlyForDeploymentPostprocessing='0')
+    package_product=obj('core-product:'+name,isa='XCSwiftPackageProductDependency',package=package_ref,productName='BattleBearCore')
+    package_build=obj('core-build:'+name,isa='PBXBuildFile',productRef=package_product)
+    framework=obj('frameworks:'+name,isa='PBXFrameworksBuildPhase',buildActionMask='2147483647',files=[package_build],runOnlyForDeploymentPostprocessing='0')
     resfiles=[] if is_ext or is_test else [obj('res:'+p,isa='PBXBuildFile',fileRef=r) for p,r in resources.items()]
     res=obj('resources:'+name,isa='PBXResourcesBuildPhase',buildActionMask='2147483647',files=resfiles,runOnlyForDeploymentPostprocessing='0')
     phases=[src,framework,res]; deps=[]
-    settings={'PRODUCT_NAME':'$(TARGET_NAME)','TARGETED_DEVICE_FAMILY':'1,2','CODE_SIGN_STYLE':'Automatic','CURRENT_PROJECT_VERSION':'2','MARKETING_VERSION':'0.2.0','LD_RUNPATH_SEARCH_PATHS':['$(inherited)','@executable_path/Frameworks'],'SUPPORTED_PLATFORMS':'iphoneos iphonesimulator','SUPPORTS_MACCATALYST':'NO','GENERATE_INFOPLIST_FILE':'NO'}
+    settings={'PRODUCT_NAME':'$(TARGET_NAME)','TARGETED_DEVICE_FAMILY':'1,2','CODE_SIGN_STYLE':'Automatic','CURRENT_PROJECT_VERSION':'7','MARKETING_VERSION':'0.3.0','LD_RUNPATH_SEARCH_PATHS':['$(inherited)','@executable_path/Frameworks'],'SUPPORTED_PLATFORMS':'iphoneos iphonesimulator','SUPPORTS_MACCATALYST':'NO','GENERATE_INFOPLIST_FILE':'NO'}
     if is_test:
         settings.update({'PRODUCT_BUNDLE_IDENTIFIER':'$(BUNDLE_ID_PREFIX).tests','GENERATE_INFOPLIST_FILE':'YES','TEST_HOST':'$(BUILT_PRODUCTS_DIR)/BattleBear.app/BattleBear','BUNDLE_LOADER':'$(TEST_HOST)'})
         deps=[dependency(name,'BattleBear')]
@@ -64,10 +67,10 @@ for name in products:
     if os.environ.get('IOS_MANUAL_SIGNING') == '1' and not is_test:
         settings.update({'CODE_SIGN_STYLE':'Manual','CODE_SIGN_IDENTITY':'Apple Distribution',
                          'PROVISIONING_PROFILE_SPECIFIER':os.environ['IOS_BROADCAST_PROFILE_UUID' if is_ext else 'IOS_APP_PROFILE_UUID']})
-    obj('target:'+name,isa='PBXNativeTarget',buildConfigurationList=configurations(name,settings),buildPhases=phases,buildRules=[],dependencies=deps,name=name,productName=name,productReference=products[name],productType='com.apple.product-type.bundle.unit-test' if is_test else 'com.apple.product-type.app-extension' if is_ext else 'com.apple.product-type.application')
+    obj('target:'+name,isa='PBXNativeTarget',buildConfigurationList=configurations(name,settings),buildPhases=phases,buildRules=[],dependencies=deps,packageProductDependencies=[package_product],name=name,productName=name,productReference=products[name],productType='com.apple.product-type.bundle.unit-test' if is_test else 'com.apple.product-type.app-extension' if is_ext else 'com.apple.product-type.application')
 products_group=obj('products-group',isa='PBXGroup',children=list(products.values()),name='Products',sourceTree='<group>')
 main_group=obj('main-group',isa='PBXGroup',children=file_refs+[config_file,products_group],sourceTree='<group>')
-obj('project',isa='PBXProject',attributes={'BuildIndependentTargetsInParallel':'1','LastUpgradeCheck':'1600'},buildConfigurationList=project_config,compatibilityVersion='Xcode 14.0',developmentRegion='en',hasScannedForEncodings='0',knownRegions=['en','Base'],mainGroup=main_group,productRefGroup=products_group,projectDirPath='',projectRoot='',targets=list(target_ids.values()))
+obj('project',isa='PBXProject',attributes={'BuildIndependentTargetsInParallel':'1','LastUpgradeCheck':'1600'},buildConfigurationList=project_config,compatibilityVersion='Xcode 14.0',developmentRegion='en',hasScannedForEncodings='0',knownRegions=['en','Base'],mainGroup=main_group,productRefGroup=products_group,projectDirPath='',projectRoot='',packageReferences=[package_ref],targets=list(target_ids.values()))
 project=ROOT/'BattleBear.xcodeproj';project.mkdir(exist_ok=True)
 (project/'project.pbxproj').write_text('// !$*UTF8*$!\n'+encode({'archiveVersion':'1','classes':{},'objectVersion':'56','objects':objects,'rootObject':uid('project')})+'\n')
 

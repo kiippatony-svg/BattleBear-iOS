@@ -1,0 +1,15 @@
+Core v6 — Android v0.9.21.156 Native Intelligence source port.
+This package contains the unchanged v5 Swift source and tests plus new independent shadow modules.
+BearKnowledge, BearVision, BearLearningAI, BearShadow, BearTacticalAI, BearMemory,
+BearCore, BearIntegration, OpponentIntelligence and the separate AcademyScannerShadow
+are ported from Kotlin files in the supplied archive (Academy source comment says v162).
+The memory implementation uses an atomic versioned JSON file instead of Android SQLite.
+The importer retains original JSON metadata; numeric evidence is never corrected.
+A single BearCore actor should own each archive URL. Use lexicographically ordered Android
+report timestamps; capture route and role isolate residual learning.
+The Android mathematical model and original v5 production Swift code were not edited.
+Original automatic bounds include a 5% minimum lancer; not changed in this release.
+Invalid tactical calibration inputs are skipped instead of triggering Kotlin require failure.
+The v5 legacy record representation is still limited; no hero/tier skills are inferred.
+Full numerical Android/Swift parity, SwiftUI screen, ReplayKit/Apple Vision integration,
+iPhone runtime and signing are not established by this standalone package.

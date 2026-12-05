@@ -1,0 +1,4 @@
+// Set these three values for your own Apple Developer account before signing.
+BUNDLE_ID_PREFIX = com.battlebear.ios
+APP_GROUP_ID = group.com.battlebear.ios
+DEVELOPMENT_TEAM =

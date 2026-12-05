@@ -19,6 +19,8 @@ jobs:
       APP_GROUP_ID: ${{ vars.APP_GROUP_ID }}
     steps:
       - uses: actions/checkout@v4
+      - name: Reconstruct and verify full v7 package
+        run: python3 scripts/unpack_v7.py
       - name: Select Xcode 26 or newer
         run: |
           set -euo pipefail
@@ -27,6 +29,9 @@ jobs:
           xcodebuild -version
       - name: Test before signing
         run: |
+          swift test --package-path CoreV6 --jobs 4
+          swift test --jobs 4
+          mkdir -p build
           node --test web-tests/*.test.cjs
           python3 scripts/select_simulator.py
           xcodebuild test -project BattleBear.xcodeproj -scheme BattleBear -destination "platform=iOS Simulator,id=$(cat /tmp/battlebear-simulator-id)" -resultBundlePath build/TestResults.xcresult CODE_SIGNING_ALLOWED=NO

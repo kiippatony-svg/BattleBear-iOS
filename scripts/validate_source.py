@@ -3,16 +3,13 @@
 from pathlib import Path
 import json, plistlib, re, xml.etree.ElementTree as ET
 import openstep_parser
-import tree_sitter_swift
-from tree_sitter import Language, Parser
+import subprocess
 
 root = Path(__file__).resolve().parents[1]
 checks = []
-parser = Parser(Language(tree_sitter_swift.language()))
-swift_files = list(root.rglob('*.swift'))
+swift_files = [p for folder in ['App','Core','Capture','Broadcast','Tests','CoreV6/Sources','CoreV6/Tests'] for p in (root/folder).rglob('*.swift')]
 for path in swift_files:
-    tree = parser.parse(path.read_bytes())
-    assert not tree.root_node.has_error, f'Swift grammar error: {path}'
+    subprocess.run(['swiftc','-frontend','-parse',str(path)],check=True)
 checks.append(f'Swift grammar parsed: {len(swift_files)} files. No type checking performed.')
 
 with (root/'BattleBear.xcodeproj/project.pbxproj').open() as f:
@@ -34,7 +31,15 @@ for target in targets:
         assert 'Broadcast/SampleHandler.swift' in paths
         assert not any(p.startswith(('App/','Tests/')) for p in paths)
     if target['name'] == 'BattleBear': assert all(str(p.relative_to(root)) in paths for p in (root/'App').glob('*.swift'))
-checks.append('Xcode project parses; all references resolve; app, extension and tests have isolated source membership.')
+for target in targets:
+    deps=target['packageProductDependencies']
+    assert len(deps)==1
+    product=objects[deps[0]]
+    assert product['productName']=='BattleBearCore'
+    assert objects[product['package']]['relativePath']=='CoreV6'
+    assert any(objects[b]['productRef']==deps[0] for phase in target['buildPhases']
+               if objects[phase]['isa']=='PBXFrameworksBuildPhase' for b in objects[phase]['files'])
+checks.append('Xcode project parses; all targets link local CoreV6; app, extension and tests have isolated source membership.')
 
 for path in list(root.rglob('*.plist')) + list(root.rglob('*.entitlements')) + list(root.rglob('*.xcprivacy')):
     plistlib.loads(path.read_bytes())
@@ -74,10 +79,10 @@ test_source=(root/'Tests/BattleBearTests.swift').read_text()
 expected='['+','.join(json.dumps(s) for s in fixture)+']'
 assert expected in test_source
 test_count = sum(len(re.findall(r'func test\w+', p.read_text())) for p in (root/'Tests').glob('*.swift'))
-assert test_count == 19
-checks.append(f'{test_count} XCTest cases included; not executed in this environment.')
-checks.append('188-candidate Android arithmetic fixture agrees with XCTest golden values; XCTest tests NOT executed.')
+assert test_count == 26
+checks.append(f'{test_count} app-core XCTest cases included; see v7 test logs for execution results.')
+checks.append('188-candidate Android arithmetic fixture agrees with XCTest golden values; See separate XCTest execution logs.')
 
-result={'status':'STATIC_CHECKS_PASSED','checks':checks,'not_run':['Swift type checking','Xcode app/extension build','XCTest execution','iPhone OCR tests','iPhone UI rendering','TestFlight distribution']}
+result={'status':'STATIC_CHECKS_PASSED','checks':checks,'not_run':['SwiftUI/ReplayKit/Apple Vision type checking','Xcode app/extension build','iOS XCTest execution','iPhone OCR tests','iPhone UI rendering','TestFlight distribution']}
 (root/'docs/VALIDATION.json').write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps(result,indent=2))

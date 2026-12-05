@@ -1,0 +1,93 @@
+Building for debugging...
+[0/13] Write sources
+[2/13] Write swift-version--1BA0962812E73E12.txt
+[4/19] Emitting module BattleBearCore
+[5/19] Compiling BattleBearCore DualFormationModel.swift
+[6/19] Compiling BattleBearCore BattleCalculator.swift
+[7/19] Compiling BattleBearCore BattleLearning.swift
+[8/20] Compiling BattleBearCore FormationAdvisor.swift
+[9/20] Compiling BattleBearCore InputSensitivity.swift
+[10/20] Compiling BattleBearCore RemovalLearning.swift
+[11/21] Wrapping AST for BattleBearCore for debugging
+[13/26] Compiling BattleBearCoreTests LearningTests.swift
+[14/26] Compiling BattleBearCoreTests RemovalTests.swift
+[15/27] Compiling BattleBearCoreTests CalculatorTests.swift
+[16/27] Compiling BattleBearCoreTests DualTests.swift
+[17/27] Emitting module BattleBearCoreTests
+[18/27] Compiling BattleBearCoreTests SensitivityTests.swift
+[19/28] /tmp/bbv5/.build/x86_64-unknown-linux-gnu/debug/BattleBearCorePackageDiscoveredTests.derived/all-discovered-tests.swift
+[20/28] Write sources
+[21/28] Wrapping AST for BattleBearCoreTests for debugging
+[23/31] Compiling BattleBearCorePackageDiscoveredTests all-discovered-tests.swift
+[24/31] Compiling BattleBearCorePackageDiscoveredTests BattleBearCoreTests.swift
+[25/31] Emitting module BattleBearCorePackageDiscoveredTests
+[26/32] /tmp/bbv5/.build/x86_64-unknown-linux-gnu/debug/BattleBearCorePackageTests.derived/runner.swift
+[27/32] Write sources
+[28/32] Wrapping AST for BattleBearCorePackageDiscoveredTests for debugging
+[30/34] Emitting module BattleBearCorePackageTests
+[31/34] Compiling BattleBearCorePackageTests runner.swift
+[32/35] Wrapping AST for BattleBearCorePackageTests for debugging
+[33/35] Write Objects.LinkFileList
+[34/35] Linking BattleBearCorePackageTests.xctest
+Build complete! (12.23s)
+Test Suite 'All tests' started at 2026-12-05 11:45:31.473
+Test Suite 'debug.xctest' started at 2026-12-05 11:45:31.480
+Test Suite 'CalculatorTests' started at 2026-12-05 11:45:31.480
+Test Case 'CalculatorTests.testCandidates' started at 2026-12-05 11:45:31.480
+Test Case 'CalculatorTests.testCandidates' passed (0.002 seconds)
+Test Case 'CalculatorTests.testCounter' started at 2026-12-05 11:45:31.482
+Test Case 'CalculatorTests.testCounter' passed (0.101 seconds)
+Test Case 'CalculatorTests.testHistory' started at 2026-12-05 11:45:31.582
+Test Case 'CalculatorTests.testHistory' passed (0.001 seconds)
+Test Case 'CalculatorTests.testPenalty' started at 2026-12-05 11:45:31.584
+Test Case 'CalculatorTests.testPenalty' passed (0.0 seconds)
+Test Suite 'CalculatorTests' passed at 2026-12-05 11:45:31.584
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.104 (0.104) seconds
+Test Suite 'DualTests' started at 2026-12-05 11:45:31.584
+Test Case 'DualTests.testInvalid' started at 2026-12-05 11:45:31.584
+Test Case 'DualTests.testInvalid' passed (0.0 seconds)
+Test Case 'DualTests.testObjectives' started at 2026-12-05 11:45:31.584
+Test Case 'DualTests.testObjectives' passed (0.0 seconds)
+Test Case 'DualTests.testScore' started at 2026-12-05 11:45:31.584
+Test Case 'DualTests.testScore' passed (0.004 seconds)
+Test Case 'DualTests.testSymmetry' started at 2026-12-05 11:45:31.589
+Test Case 'DualTests.testSymmetry' passed (0.021 seconds)
+Test Suite 'DualTests' passed at 2026-12-05 11:45:31.609
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.025 (0.025) seconds
+Test Suite 'LearningTests' started at 2026-12-05 11:45:31.610
+Test Case 'LearningTests.testConfidence' started at 2026-12-05 11:45:31.610
+Test Case 'LearningTests.testConfidence' passed (0.001 seconds)
+Test Case 'LearningTests.testGroups' started at 2026-12-05 11:45:31.610
+Test Case 'LearningTests.testGroups' passed (0.001 seconds)
+Test Case 'LearningTests.testObjective' started at 2026-12-05 11:45:31.611
+Test Case 'LearningTests.testObjective' passed (0.0 seconds)
+Test Case 'LearningTests.testSimilarity' started at 2026-12-05 11:45:31.611
+Test Case 'LearningTests.testSimilarity' passed (0.0 seconds)
+Test Case 'LearningTests.testUnavailable' started at 2026-12-05 11:45:31.611
+Test Case 'LearningTests.testUnavailable' passed (0.0 seconds)
+Test Suite 'LearningTests' passed at 2026-12-05 11:45:31.611
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'RemovalTests' started at 2026-12-05 11:45:31.611
+Test Case 'RemovalTests.testDuplicates' started at 2026-12-05 11:45:31.612
+Test Case 'RemovalTests.testDuplicates' passed (0.001 seconds)
+Test Case 'RemovalTests.testOverride' started at 2026-12-05 11:45:31.613
+Test Case 'RemovalTests.testOverride' passed (0.001 seconds)
+Test Case 'RemovalTests.testStore' started at 2026-12-05 11:45:31.613
+Test Case 'RemovalTests.testStore' passed (0.004 seconds)
+Test Suite 'RemovalTests' passed at 2026-12-05 11:45:31.617
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.006 (0.006) seconds
+Test Suite 'SensitivityTests' started at 2026-12-05 11:45:31.617
+Test Case 'SensitivityTests.testInvalid' started at 2026-12-05 11:45:31.617
+Test Case 'SensitivityTests.testInvalid' passed (0.0 seconds)
+Test Case 'SensitivityTests.testProbes' started at 2026-12-05 11:45:31.617
+Test Case 'SensitivityTests.testProbes' passed (1.472 seconds)
+Test Suite 'SensitivityTests' passed at 2026-12-05 11:45:33.090
+	 Executed 2 tests, with 0 failures (0 unexpected) in 1.473 (1.473) seconds
+Test Suite 'debug.xctest' passed at 2026-12-05 11:45:33.091
+	 Executed 18 tests, with 0 failures (0 unexpected) in 1.61 (1.61) seconds
+Test Suite 'All tests' passed at 2026-12-05 11:45:33.091
+	 Executed 18 tests, with 0 failures (0 unexpected) in 1.61 (1.61) seconds
+◇ Test run started.
+↳ Testing Library Version: 6.2.1 (c9d57c83568b06d)
+↳ Target Platform: x86_64-unknown-linux-gnu
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
