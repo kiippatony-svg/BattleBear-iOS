@@ -13,7 +13,10 @@ with tempfile.TemporaryDirectory() as temp:
     extension=app/'PlugIns'/'BattleBearBroadcast.appex'
     for path,identifier in [(app,bundle),(extension,bundle+'.broadcast')]:
         assert plistlib.loads((path/'Info.plist').read_bytes())['CFBundleIdentifier']==identifier
-        ent=plistlib.loads(subprocess.check_output(['codesign','-d','--entitlements','-',str(path)],stderr=subprocess.DEVNULL))
+        raw=subprocess.check_output(['codesign','--display','--entitlements','-','--xml',str(path)],stderr=subprocess.DEVNULL)
+        xml=subprocess.check_output(['plutil','-convert','xml1','-o','-','-'],input=raw)
+        ent=plistlib.loads(xml)
+        assert ent.get('application-identifier')==os.environ['APPLE_TEAM_ID']+'.'+identifier,'Signing application identifier mismatch'
         assert group in ent.get('com.apple.security.application-groups',[]),'Signing App Group missing'
         assert not ent.get('get-task-allow',False),'Expected distribution signing'
         subprocess.run(['codesign','--verify','--strict',str(path)],check=True)

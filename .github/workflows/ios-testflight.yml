@@ -97,6 +97,11 @@ jobs:
           xcodebuild -exportArchive -archivePath build/BattleBear.xcarchive -exportPath build/export -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist"
       - name: Verify signed IPA and ReplayKit extension
         run: python3 scripts/verify_signed_ipa.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BattleBear-iOS-signed
+          path: build/export/*.ipa
+          if-no-files-found: error
       - name: Upload to TestFlight when explicitly selected
         if: ${{ needs.release-readiness.outputs.upload_ready == 'true' && ((github.event_name == 'workflow_dispatch' && inputs.upload) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[testflight]'))) }}
         env:
@@ -104,11 +109,6 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
         run: python3 scripts/upload_testflight.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: BattleBear-iOS-signed
-          path: build/export/*.ipa
-          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
