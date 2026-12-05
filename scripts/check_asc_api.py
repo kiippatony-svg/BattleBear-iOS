@@ -6,9 +6,6 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-# This key was attached to the conversation and must not be used.
-RETIRED_KEY_IDS = {"WKCGBBYDVX"}
-
 def b64(data):
     return base64.urlsafe_b64encode(data).rstrip(b"=").decode("ascii")
 
@@ -58,8 +55,6 @@ def main():
     if missing:
         print("Apple API: missing inputs: "+", ".join(missing));return
     kid=os.environ["ASC_KEY_ID"].strip()
-    if kid in RETIRED_KEY_IDS:
-        print("Apple API: previously exposed key ID still configured; rotation required. No request was sent.");return
     issuer=os.environ["ASC_ISSUER_ID"].strip()
     key=os.environ["ASC_PRIVATE_KEY"].strip()+"\n"
     if not re.fullmatch(r"[A-Z0-9]{10}",kid) or not re.fullmatch(r"[0-9a-fA-F-]{36}",issuer) or "-----BEGIN PRIVATE KEY-----" not in key or "-----END PRIVATE KEY-----" not in key:

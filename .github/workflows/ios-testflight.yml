@@ -54,7 +54,7 @@ jobs:
           print('Missing upload input names: '+(', '.join(missing_upload) or 'none'))
           PY
       - uses: actions/checkout@v4
-      - name: Verify App Store Connect API (read only)
+      - name: Verify App Store Connect API credentials (read only)
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
