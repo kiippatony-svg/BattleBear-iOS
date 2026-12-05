@@ -32,7 +32,9 @@ def configurations(name, settings):
         data=dict(settings)
         data['SWIFT_OPTIMIZATION_LEVEL']='-Onone' if variant=='Debug' else '-O'
         data['DEBUG_INFORMATION_FORMAT']='dwarf' if variant=='Debug' else 'dwarf-with-dsym'
-        if variant=='Debug': data['SWIFT_ACTIVE_COMPILATION_CONDITIONS']='DEBUG $(inherited)'
+        if variant=='Debug':
+            data['SWIFT_ACTIVE_COMPILATION_CONDITIONS']='DEBUG $(inherited)'
+            data['ONLY_ACTIVE_ARCH']='YES'
         configs.append(obj('config:'+name+variant,isa='XCBuildConfiguration',baseConfigurationReference=config_file,buildSettings=data,name=variant))
     return obj('configlist:'+name,isa='XCConfigurationList',buildConfigurations=configs,defaultConfigurationIsVisible='0',defaultConfigurationName='Release')
 

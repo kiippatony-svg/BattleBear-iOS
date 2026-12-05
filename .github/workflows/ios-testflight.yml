@@ -34,7 +34,7 @@ jobs:
           mkdir -p build
           node --test web-tests/*.test.cjs
           python3 scripts/select_simulator.py
-          xcodebuild test -project BattleBear.xcodeproj -scheme BattleBear -destination "platform=iOS Simulator,id=$(cat /tmp/battlebear-simulator-id)" -resultBundlePath build/TestResults.xcresult CODE_SIGNING_ALLOWED=NO
+          xcodebuild test -project BattleBear.xcodeproj -scheme BattleBear -destination "platform=iOS Simulator,id=$(cat /tmp/battlebear-simulator-id)" -resultBundlePath build/TestResults.xcresult CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES
       - name: Prepare app and extension signing
         env:
           IOS_DISTRIBUTION_P12_BASE64: ${{ secrets.IOS_DISTRIBUTION_P12_BASE64 }}

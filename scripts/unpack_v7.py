@@ -18,6 +18,6 @@ with tempfile.TemporaryDirectory() as temp:
             destination=(root/item.filename).resolve()
             if not destination.is_relative_to(root): raise SystemExit("Unsafe archive path")
             # Keep the repository-specific reconstruction workflows in place.
-            if item.filename.startswith(".github/workflows/"): continue
+            if destination.exists() or item.filename.startswith(".github/workflows/"): continue
             z.extract(item,root)
 print("Verified and restored v7 source and resources.")
