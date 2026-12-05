@@ -66,6 +66,7 @@ struct CaptureView: View {
     @State private var images: [PhotosPickerItem] = []
     @State private var side = BattleRole.unknown
     var body: some View {
+        let importLabel = store.importing ? "READING…" : "SELECT SCREENSHOTS"
         RoomPage(art: store.state.mode == .city ? "bb_room_brawler" : "bb_room_svs") {
             Image(store.state.popupSkin.flatMap { ["tuna_head","pumpkin_head"].contains($0) ? $0 : nil } ?? ("battle_bear_" + (store.state.bear == "auto" ? (store.state.mode == .svs ? "svs" : "analyzer") : store.state.bear)))
                 .resizable().scaledToFit().frame(height: store.state.bearSize == "Small" ? 65 : store.state.bearSize == "Normal" ? 95 : 125).opacity(store.state.opacity).accessibilityHidden(true)
@@ -85,7 +86,7 @@ struct CaptureView: View {
                     Text("Auto").tag(BattleRole.unknown); Text("Attack").tag(BattleRole.attack); Text("Defense").tag(BattleRole.defense)
                 }.pickerStyle(.segmented)
                 Text("Use a side override only when automatic detection is wrong. It applies to this import.").font(.caption).foregroundStyle(.secondary)
-                PhotosPicker(selection: $images, maxSelectionCount: 15, selectionBehavior: .ordered, matching: .images) { MetalLabel(text: store.importing ? "READING…" : "SELECT SCREENSHOTS") }
+                PhotosPicker(selection: $images, maxSelectionCount: 15, selectionBehavior: .ordered, matching: .images) { MetalLabel(text: importLabel) }
                     .disabled(store.importing || store.liveActive)
             }.bearPanel()
             VStack(alignment: .leading, spacing: 12) {

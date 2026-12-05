@@ -1,7 +1,7 @@
 # GitHub → allekirjoitettu iOS → TestFlight
 
 Tämä ohje koskee vain iOS:ää. Aloita unsigned `iOS build and tests` -ajolla ja korjaa
-virheet ennen seuraavaa vaihetta. Työnkulkuja ei ole vielä ajettu tässä projektissa.
+virheet ennen seuraavaa vaihetta. v7.1:n iPhone-simulaattoritestit läpäistiin GitHub Actions -ajossa #5 (26 XCTest-testiä).
 
 ## Tilikohtainen valmistelu
 
@@ -31,6 +31,8 @@ Secrets:
   -tiimiavaimen koko P8-sisältö, oikeus lähettää buildeja).
 
 ## Ajo
+
+Release-readiness tarkistaa vain vaadittujen asetusten olemassaolon, tulostamatta arvoja. Jos allekirjoitustiedot puuttuvat, IPA-käännös ohitetaan. ios-workflow-recovery-haaran allekirjoitustyönkulun päivitys käynnistää tarkistuksen; automaattiajo ei lähetä mitään Applelle.
 
 Actions → **iOS signed build and optional TestFlight upload** → Run workflow.
 Ensimmäisellä kerralla jätä upload pois: testit ajetaan, sovellus arkistoidaan ja IPA

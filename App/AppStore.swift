@@ -109,7 +109,7 @@ struct UserState: Codable {
                 status = try await worker.consume(data)
             }
             records = try storage.records()
-            if let timestamp = worker.timestamp { openReportTimestamp = timestamp }
+            if let timestamp = await worker.timestamp() { openReportTimestamp = timestamp }
         } catch { self.error = error.localizedDescription; status = "ERROR • please retry the report" }
     }
     func requestNotifications() async {
@@ -151,10 +151,15 @@ struct UserState: Codable {
 
 enum ImportError: LocalizedError { case unreadableImage; var errorDescription: String? { "The screenshot could not be read. Select the original image and try again." } }
 
-final class ImageImportWorker {
+// Mutable scanner and lifecycle state is confined to the serial queue.
+final class ImageImportWorker: @unchecked Sendable {
     private let queue = DispatchQueue(label: "battlebear.import", qos: .userInitiated)
     private let scanner = ReportScanner()
-    var timestamp: String? { scanner.draft?.timestamp }
+    func timestamp() async -> String? {
+        await withCheckedContinuation { continuation in
+            queue.async { [self] in continuation.resume(returning: scanner.draft?.timestamp) }
+        }
+    }
     init(storage: SharedStore, mode: BattleMode, sessionID: String?, role: BattleRole) {
         scanner.mode = mode; scanner.sessionID = sessionID; scanner.roleOverride = role == .unknown ? nil : role
         scanner.restore = { try? storage.report(timestamp: $0) }
